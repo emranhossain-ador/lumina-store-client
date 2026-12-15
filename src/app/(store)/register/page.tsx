@@ -70,7 +70,7 @@ export default function RegisterPage() {
       duration: 4000,
     });
 
-    router.push("/login");
+    router.push("/");
   };
 
   return (

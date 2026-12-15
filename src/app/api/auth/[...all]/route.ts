@@ -2,10 +2,16 @@ import { auth } from "@/lib/auth";
 
 /**
  * Better Auth catch-all route.
- * Registration only: any endpoint other than sign-up returns 404.
- * To enable more later (e.g. sign-in), add its path segment to ALLOWED.
+ * Only the endpoints needed by the login flow are exposed:
+ * sign-up, sign-in, session lookup and sign-out.
+ * To enable more later (e.g. social login), add its path segment to ALLOWED.
  */
-const ALLOWED = ["/sign-up/email"];
+const ALLOWED = [
+    "/sign-up/email",
+    "/sign-in/email",
+    "/get-session",
+    "/sign-out",
+];
 
 async function handler(req: Request) {
     const { pathname } = new URL(req.url);

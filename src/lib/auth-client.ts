@@ -8,9 +8,14 @@ export const authClient = createAuthClient({
                 username: {
                     type: "string",
                 },
+                role: {
+                    type: "string",
+                    required: false,
+                    input: false,
+                },
             },
         }),
     ],
 });
 
-export const { signIn, signUp, useSession } = authClient;
+export const { signIn, signUp, signOut, useSession } = authClient;

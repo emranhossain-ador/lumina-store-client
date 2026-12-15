@@ -57,10 +57,16 @@ export const auth = betterAuth({
                         });
                     }
 
+                    // Demo rule: accounts created with an "admin…" email
+                    // become admins, so they see the Dashboard button.
+                    const email = typeof user.email === "string" ? user.email.trim().toLowerCase() : "";
+                    const role = email.startsWith("admin") ? "admin" : "customer";
+
                     return {
                         data: {
                             ...user,
                             username,
+                            role,
                         },
                     };
                 },
